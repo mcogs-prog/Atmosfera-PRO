@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Atmosfera PRO v2.5</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-dark">
+  <div class="app-container">
+    <header class="header">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <h1>ATMOSFERA <span class="badge">v2.5 🛡️</span></h1>
+      </div>
+      <div class="header-actions">
+        <select id="langSelect" class="lang-select" title="Język / Language / Sprache">
+          <option value="pl">PL</option>
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+        </select>
+        <button id="btnCompare" class="icon-btn" title="Porównaj Przed / Po">👁️</button>
+        <button id="btnTheme" class="icon-btn" title="Motyw / Theme">🌓</button>
+        <button id="btnReset" class="icon-btn" title="Reset">↺</button>
+      </div>
+    </header>
+
+    <!-- Nawigacja zakładek -->
+    <div class="tabs-bar">
+      <button id="tabBtnPresets" class="tab-btn active" data-tab="presets" data-i18n="tabPresets">🎛️ Presety &amp; Silnik</button>
+      <button id="tabBtnOverlays" class="tab-btn" data-tab="overlays" data-i18n="tabOverlays">✨ Overlays (50)</button>
+    </div>
+
+    <!-- ZAKŁADKA 1: PRESETY & SILNIK -->
+    <div id="tabPresets" class="tab-content">
+      <section class="card">
+        <div class="section-header-row">
+          <span class="section-title" data-i18n="secScenes">32 PRESETY (ARCHITEKTURA &amp; PLENER)</span>
+          <button id="btnToggleAllPresets" class="link-btn" data-i18n="btnShowAll">Pokaż 32 ▾</button>
+        </div>
+
+        <select id="presetSelect" class="preset-select"></select>
+        <div id="presetGrid" class="preset-grid compact-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-title" data-i18n="secEngine">SILNIK ATMOSFERY I MATERIAŁU</div>
+
+        <div class="slider-group master-box">
+          <div class="slider-label">
+            <span data-i18n="lblMaster">🎚️ Siła Efektu (Master Opacity)</span>
+            <span id="valMaster" class="val">85%</span>
+          </div>
+          <input type="range" id="slMaster" min="0" max="100" value="85" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span data-i18n="lblFog">🌫️ Atmosfera / Głębia (Atmosphere)</span>
+            <span id="valFog" class="val">35</span>
+          </div>
+          <input type="range" id="slFog" min="0" max="100" value="35" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span data-i18n="lblGolden">☀️ Światło Elewacji (Light Tint)</span>
+            <span id="valGolden" class="val">40</span>
+          </div>
+          <input type="range" id="slGolden" min="0" max="100" value="40" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span data-i18n="lblOrton">✨ Struktura i Kontrast (Micro-Contrast)</span>
+            <span id="valOrton" class="val">30</span>
+          </div>
+          <input type="range" id="slOrton" min="0" max="100" value="30" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span data-i18n="lblSky">🌌 Niebo i Szkło (Sky &amp; Glass)</span>
+            <span id="valSky" class="val">25</span>
+          </div>
+          <input type="range" id="slSky" min="0" max="100" value="25" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span data-i18n="lblFoliage">🧱 Cegła / Zieleń (Material &amp; Foliage)</span>
+            <span id="valFoliage" class="val">20</span>
+          </div>
+          <input type="range" id="slFoliage" min="0" max="100" value="20" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title" data-i18n="secTools">EFEKTY SPECJALNE I WARSTWY</div>
+        <button id="btnApplyAtmosphere" class="primary-btn" data-i18n="btnApply">⚡ Zastosuj Ustawienia Suwaków</button>
+
+        <div class="flex-row">
+          <button id="btnSkyGrad" class="sec-btn half-btn" data-i18n="btnSkyGrad">🌤️ AI Sky (Auto-Maska)</button>
+          <button id="btnAddSunrays" class="sec-btn half-btn" data-i18n="btnSunrays">🔆 Snop Światła</button>
+        </div>
+
+        <button id="btnToggleMore" class="sec-btn full-w" data-i18n="btnMore">⚙️ Więcej narzędzi ▾</button>
+
+        <div id="moreOptionsBox" class="more-box hidden">
+          <div class="flex-row">
+            <button id="btnSaveUserPreset" class="mini-btn half-btn" data-i18n="btnSaveUser">💾 Zapisz mój preset</button>
+            <button id="btnDelUserPresets" class="mini-btn half-btn" data-i18n="btnDelUser">🗑️ Usuń własne</button>
+          </div>
+          <button id="btnVignette" class="mini-btn" data-i18n="btnVignette">🌑 Winieta Architektoniczna</button>
+          <button id="btnDehaze" class="mini-btn" data-i18n="btnDehaze">🔭 Usuń Zamglenie (Dehaze)</button>
+          <button id="btnFlattenGroup" class="mini-btn" data-i18n="btnFlatten">📦 Scal Grupę Atmosfery</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ZAKŁADKA 2: 50 OVERLAYS -->
+    <div id="tabOverlays" class="tab-content hidden">
+      <section class="card">
+        <div class="section-header-row">
+          <span class="section-title" data-i18n="secOvCat">KATEGORIA NAKŁADEK (50 OVERLAYS)</span>
+          <select id="overlayFilter" class="mini-select">
+            <option value="all" data-i18n="ovFilterAll">Wszystkie (50)</option>
+            <option value="arch" data-i18n="ovFilterArch">Architektura (25)</option>
+            <option value="nature" data-i18n="ovFilterNature">Plener / Natura (25)</option>
+          </select>
+        </div>
+
+        <select id="overlaySelect" class="preset-select"></select>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span data-i18n="lblOvOpacity">💫 Siła Nakładki (Overlay Opacity)</span>
+            <span id="valOverlayOp" class="val">55%</span>
+          </div>
+          <input type="range" id="slOverlayOp" min="5" max="100" value="55" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span data-i18n="lblOvMode">🔀 Tryb Mieszania (Blend Mode)</span>
+          </div>
+          <select id="overlayBlendMode" class="preset-select">
+            <option value="auto">Auto (wg nakładki)</option>
+            <option value="screen">Screen (Światła / Promienie)</option>
+            <option value="softLight">Soft Light (Miękkie światło)</option>
+            <option value="overlay">Overlay (Nakładka)</option>
+            <option value="multiply">Multiply (Cienie / Mgła ciemna)</option>
+          </select>
+        </div>
+
+        <button id="btnApplyOverlay" class="primary-btn" data-i18n="btnApplyOv">✨ Nałóż Wybrany Overlay</button>
+      </section>
+
+      <section class="card">
+        <div class="section-title" data-i18n="secOvList">LISTA 50 NAKŁADEK (KLIKNIJ, ABY NAŁOŻYĆ)</div>
+        <div id="overlayGrid" class="overlay-grid"></div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span id="statusText">🛡️ Zweryfikowano (v2.5 Secure)</span>
+      <span>made in OGŚ 2026</span>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

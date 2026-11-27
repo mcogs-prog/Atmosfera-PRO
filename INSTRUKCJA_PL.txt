@@ -1,0 +1,16 @@
+ATMOSFERA PRO v2.5 - INSTRUKCJA OBSLUGI
+Autor: OGS (mcogs) 2026
+
+WYMAGANIA:
+- Adobe Photoshop 2024 / 2025 / 2027 / Beta (UXP v5)
+
+INSTALACJA:
+1. Uruchom skrypt install.ps1 w PowerShell (zatwierdz uprawnienia administratora).
+2. Zrestartuj Adobe Photoshop.
+3. W gornym menu wybierz: Wtyczki -> Atmosfera PRO -> Atmosfera PRO.
+
+OBSLUGA:
+- Zakladka "Presety & Silnik": wybierz jeden z 32 gotowych stylow lub ustaw wlasne suwaki.
+- Suwak "Sila Efektu (Master Opacity)" reguluje krycie calej grupy na zywo.
+- Przycisk oka w naglowku przelacza podglad PRZED / PO.
+- Zakladka "Overlays (50)": wybierz kategorie (Architektura / Plener), tryb mieszania i kliknij nakladke.
